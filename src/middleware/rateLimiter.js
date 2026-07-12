@@ -27,8 +27,19 @@ export function rateLimiter(options){
                 windowSize
             );
 
+            // custom response Headers
+            res.set({
+                "X-RateLimit-Limit": limit,
+                "X-RateLimit-Remaining": result.remaining,
+                "X-RateLimit-Reset": result.resetIn,
+            });
+
             if(!result.allowed){
-                return res.status(429).json({
+                return res.status(429)
+                .set({
+                    "Retry-After": result.resetIn,
+                })
+                .json({
                     message: 'Too many requests, please try again later.',
                     ...result,
                 });

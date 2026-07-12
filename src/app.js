@@ -4,7 +4,6 @@ import {rateLimiter} from './middleware/rateLimiter.js';
 
 const app = express();
 
-
 app.use(express.json());
 app.get('/test', rateLimiter({
     algorithm: 'fixed-window',
