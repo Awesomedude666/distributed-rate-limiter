@@ -6,9 +6,9 @@ const app = express();
 
 app.use(express.json());
 app.get('/test', rateLimiter({
-    algorithm: 'token-bucket',
+    algorithm: 'fixed-window',
     limit: 5,
-    refillRate: 0.5, // 1 token per second
+    windowSize: 60, // 60 seconds
 }), 
 (req, res) => {
     res.json({
