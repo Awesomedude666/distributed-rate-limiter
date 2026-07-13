@@ -6,7 +6,7 @@ const app = express();
 
 app.use(express.json());
 app.get('/test', rateLimiter({
-    algorithm: 'fixed-window',
+    algorithm: 'sliding-window',
     limit: 1000000,
     windowSize: 60, // 60 seconds
 }), 
