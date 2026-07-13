@@ -21,11 +21,17 @@ export function rateLimiter(options){
 
         try {
             const key = keyGenerator(req);
-            const result = await selectedAlgorithm(
-                key,
-                limit,
-                windowSize
-            );
+            const result = 
+                algorithm === "token-bucket"
+                ? await selectedAlgorithm(
+                    key, limit, options.refillRate
+                )
+                :
+                await selectedAlgorithm(
+                    key,
+                    limit,
+                    windowSize
+                );
 
             // custom response Headers
             res.set({
