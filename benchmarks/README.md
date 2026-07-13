@@ -74,3 +74,66 @@ autocannon -c 100 -d 20 http://localhost:3000/test
 - Successfully processed over **206K requests**.
 - Average throughput of **10.3K requests/sec**.
 - Higher latency than Fixed Window due to additional Redis Sorted Set operations.
+
+
+## Token Bucket Benchmark
+
+### Configuration
+
+- Algorithm: Token Bucket
+- Bucket Capacity (Limit): 1,000,000
+- Refill Rate: 1,000,000 tokens/sec
+- Concurrent Connections: 100
+- Duration: 20 seconds
+- Benchmark Tool: Autocannon
+
+### Command
+
+```bash
+autocannon -c 100 -d 20 http://localhost:3000/test
+```
+
+### Results
+
+| Metric | Value |
+|--------|-------|
+| Average Latency | **7.04 ms** |
+| Median Latency (P50) | **6 ms** |
+| 99th Percentile Latency | **21 ms** |
+| Maximum Latency | **195 ms** |
+| Average Throughput | **13,207 req/sec** |
+| Peak Throughput | **16,639 req/sec** |
+| Total Requests | **264,000+** |
+| Data Transferred | **95.9 MB** |
+
+### Observations
+
+- Successfully processed over **264K requests** during the benchmark.
+- Sustained an average throughput of **13.2K requests/sec**.
+- Achieved lower latency than Sliding Window while supporting burst traffic.
+- Maintained **O(1)** memory usage by storing only the current token count and last refill timestamp.
+
+
+
+
+# Benchmark Summary
+
+Environment
+
+- Node.js v18
+- Redis (Docker)
+- Autocannon
+- 100 concurrent connections
+- 20 second duration
+
+| Algorithm | Avg Latency | Avg Req/sec | Max Latency | Total Requests |
+|-----------|------------:|------------:|------------:|---------------:|
+| Fixed Window | 5.17 ms | 17,631 | 212 ms | 353K+ |
+| Sliding Window | 9.21 ms | 10,306 | 260 ms | 206K+ |
+| Token Bucket | 7.04 ms | 13,207 | 195 ms | 264K+ |
+
+## Observations
+
+- Fixed Window achieved the highest throughput due to minimal Redis operations.
+- Sliding Window provided the most accurate rate limiting at the cost of additional latency and Redis Sorted Set operations.
+- Token Bucket offered a balance between throughput and burst handling while maintaining constant memory usage.
