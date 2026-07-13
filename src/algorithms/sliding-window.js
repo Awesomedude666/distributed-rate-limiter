@@ -22,17 +22,12 @@ export async function slidingWindow(key, limit, windowSize) {
     // set expiry for the key to avoid memory leak
     await redisClient.expire(key, windowSize);
 
-    const oldest = await redisClient.zRange(key,
-        0,0,
-        {WITHSCORES: true,}
-    );
-
-    console.log(oldest);
+    const oldest = await redisClient.zRange(key,0,0,);
 
     let resetIn = windowSize;
 
     if(oldest.length > 0){
-        const oldestTimestamp = Number(oldest[1]);
+        const oldestTimestamp = Number(oldest[0].split(":")[0]);
         resetIn = Math.ceil(
             (oldestTimestamp + windowSize * 1000 - now)/1000
         );
