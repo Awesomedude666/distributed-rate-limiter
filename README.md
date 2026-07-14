@@ -1,4 +1,4 @@
-# 🚦 Distributed Rate Limiter
+# Distributed Rate Limiter
 
 A production-ready **Distributed Rate Limiter** built with **Node.js**, **Express.js**, and **Redis**, implementing multiple rate-limiting algorithms to protect APIs from abuse while supporting distributed deployments.
 
@@ -6,20 +6,20 @@ The project demonstrates how modern backend systems enforce request limits acros
 
 ---
 
-# ✨ Features
+# Features
 
-- ✅ Distributed rate limiting using Redis
-- ✅ Fixed Window algorithm
-- ✅ Sliding Window Log algorithm
-- ✅ Token Bucket algorithm
-- ✅ Reusable Express middleware
-- ✅ Configurable limits and window sizes
-- ✅ Custom Rate Limit HTTP headers
-- ✅ Dockerized application
-- ✅ Docker Compose support
-- ✅ Benchmarking using Autocannon
-- ✅ Modular project structure
-- ✅ Production-ready architecture
+- Distributed rate limiting using Redis
+- Fixed Window algorithm
+- Sliding Window Log algorithm
+- Token Bucket algorithm
+- Reusable Express middleware
+- Configurable limits and window sizes
+- Custom Rate Limit HTTP headers
+- Dockerized application
+- Docker Compose support
+- Benchmarking using Autocannon
+- Modular project structure
+- Production-ready architecture
 
 ---
 
@@ -35,7 +35,7 @@ The project demonstrates how modern backend systems enforce request limits acros
 
 ---
 
-# 📂 Project Structure
+# Project Structure
 
 ```text
 distributed-rate-limiter
@@ -67,7 +67,7 @@ distributed-rate-limiter
 
 ---
 
-# 🏗 Architecture
+# Architecture
 
 ```text
                  Client
@@ -94,7 +94,7 @@ distributed-rate-limiter
 
 ---
 
-# 🚀 Implemented Algorithms
+# Implemented Algorithms
 
 ## 1. Fixed Window
 
@@ -159,7 +159,7 @@ Maintains a bucket of tokens that refill over time.
 
 ---
 
-# 🌍 Why Redis?
+# Why Redis?
 
 A distributed application may run multiple server instances.
 
@@ -189,7 +189,7 @@ All servers share the same rate-limit state, enabling consistent request limitin
 
 ---
 
-# 📊 Benchmark Results
+# Benchmark Results
 
 Benchmarks were performed using **Autocannon** with:
 
@@ -206,7 +206,7 @@ Benchmarks were performed using **Autocannon** with:
 
 ---
 
-# 📈 Benchmark Summary
+# Benchmark Summary
 
 - Fixed Window achieved the highest throughput due to minimal Redis operations.
 - Sliding Window provided the most precise rate limiting by maintaining a rolling request window.
@@ -262,7 +262,7 @@ http://localhost:3000
 
 ---
 
-# 🐳 Docker
+# Docker
 
 Build image
 
@@ -278,7 +278,7 @@ docker run -p 3000:3000 distributed-rate-limiter
 
 ---
 
-# 🧪 API
+# API
 
 ## Test Endpoint
 
@@ -310,7 +310,7 @@ Example response
 
 ---
 
-# 📌 Response Headers
+# Response Headers
 
 Successful requests include:
 
@@ -324,7 +324,7 @@ These headers allow clients to monitor their current rate-limit status without m
 
 ---
 
-# 🔬 Benchmarking
+# Benchmarking
 
 Run benchmarks using:
 
@@ -334,21 +334,19 @@ autocannon -c 100 -d 20 http://localhost:3000/test
 
 ---
 
-# 💡 Future Improvements
+# Future Improvements
 
 - Redis Lua scripting for atomic operations
 - Sliding Window Counter implementation
 - Leaky Bucket algorithm
 - API key-based rate limiting
-- Prometheus metrics
-- Grafana dashboards
 - GitHub Actions CI/CD
 - AWS EC2 deployment
 - Kubernetes deployment
 
 ---
 
-# 🎯 Key Learnings
+# Key Learnings
 
 - Distributed system design
 - Redis data structures
@@ -360,6 +358,6 @@ autocannon -c 100 -d 20 http://localhost:3000/test
 
 ---
 
-# 📄 License
+# License
 
 This project is licensed under the MIT License.
